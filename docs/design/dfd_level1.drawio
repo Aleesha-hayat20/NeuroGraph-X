@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="DFD Level 1" id="d1">
-    <mxGraphModel dx="2983" dy="1369" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1500" math="0" shadow="0">
+    <mxGraphModel dx="2238" dy="1027" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1500" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -28,8 +28,8 @@
         <mxCell id="D2" parent="1" style="html=1;whiteSpace=wrap;fontSize=24;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;shape=partialRectangle;left=0;right=0;fillColor=#ffffff;" value="D2  Run and Analysis Records&lt;br&gt;(Model Registry, Run Log, Analysis Log)" vertex="1">
           <mxGeometry height="152" width="440" x="1600" y="706" as="geometry" />
         </mxCell>
-        <mxCell id="a1" edge="1" parent="1" source="U" style="html=1;rounded=0;strokeColor=#333333;strokeWidth=1;endArrow=open;endFill=0;endSize=10;entryX=0.021;entryY=0.325;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;fontSize=24;" target="P1" value="">
-          <mxGeometry relative="1" x="0.0829" as="geometry">
+        <mxCell id="a1" edge="1" parent="1" source="U" style="html=1;rounded=0;strokeColor=#333333;strokeWidth=1;endArrow=open;endFill=0;endSize=10;entryX=0.018;entryY=0.356;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;fontSize=24;" target="P1" value="">
+          <mxGeometry relative="1" x="0.0824" as="geometry">
             <Array as="points">
               <mxPoint x="140" y="180" />
             </Array>
@@ -190,7 +190,7 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="a1_l" parent="1" style="text;html=1;strokeColor=none;align=center;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=24;spacing=0;spacingTop=0;spacingLeft=0;spacingRight=0;" value="exclusion log request" vertex="1">
-          <mxGeometry height="24" width="177.15625" x="440.02" y="136" as="geometry" />
+          <mxGeometry height="47" width="279.08" x="405.11" y="133" as="geometry" />
         </mxCell>
         <mxCell id="b1_l" parent="1" style="text;html=1;strokeColor=none;align=center;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=24;spacing=0;spacingTop=0;spacingLeft=0;spacingRight=0;" value="exclusion log" vertex="1">
           <mxGeometry height="40" width="220.19" x="430" y="250" as="geometry" />
@@ -220,7 +220,7 @@
           <mxGeometry height="33.6" width="350.5" x="324.59" y="1315.2" as="geometry" />
         </mxCell>
         <mxCell id="f1_l" parent="1" style="text;html=1;strokeColor=none;align=center;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=24;spacing=0;spacingTop=0;spacingLeft=0;spacingRight=0;" value="exclusion log" vertex="1">
-          <mxGeometry height="40" width="198" x="1286.09" y="150" as="geometry" />
+          <mxGeometry height="47" width="198" x="1286.09" y="150" as="geometry" />
         </mxCell>
         <mxCell id="f2_l" parent="1" style="text;html=1;strokeColor=none;align=center;verticalAlign=top;whiteSpace=wrap;overflow=hidden;fontSize=24;spacing=0;spacingTop=0;spacingLeft=0;spacingRight=0;" value="participant status, connectome" vertex="1">
           <mxGeometry height="64" width="252.2" x="1070" y="370" as="geometry" />
