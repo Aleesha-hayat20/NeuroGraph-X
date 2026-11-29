@@ -199,16 +199,11 @@ median of 136 to 143 ms.
 
 ## What the API does not serve
 
-<<<<<<< HEAD
-Explanation and reliability, the dashboard tabs marked FYP-II, have no endpoints in FYP-I
-(memo 0015, memo 0016).
-=======
 - **A combined prediction for one participant.** Every analysis is made by one atlas's
   model; `GET /models/ensemble` reports the ensemble's recorded result only. Combined
   predictions and calibrating the ensemble are left for FYP-II (memo 0017, section 5).
 - **Explanation and reliability** (dashboard tabs marked FYP-II) have no endpoints in FYP-I
   (memo 0015, memo 0016).
->>>>>>> origin/main
 
 `tests/test_api_docs.py` checks that the endpoint table above lists exactly the endpoints the
 code serves, so this page cannot fall behind the code unnoticed.
