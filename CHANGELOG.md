@@ -6,7 +6,76 @@ Section 8.8: `v1.0-fyp1` for the FYP-I final, hotfixes as `v1.0.1-fyp1`.
 
 ## [Unreleased]
 
+### Week 8 (work plan 16 to 22 November 2026)
+- Release checklist, `docs/release/checklist.md` (#174): what must be true on `main`, in CI
+  and on the demonstration machine before `v1.0-fyp1` is tagged, and the hotfix route
+  during the evaluation window.
+- `SETUP.md` rewritten for the clean-clone test (#137, #177): a fresh clone to a running
+  dashboard in fixture mode, then the real data (downloaded or copied), the integrity check,
+  a CPU prediction, the checks CI runs, and the common problems. README: quick start with
+  the repository address, a documentation table, and the full error list.
+- The API loads the model code at start-up, so the first analysis after the server starts
+  no longer pays about 4.5 seconds of library loading (#139 follow-up;
+  `tests/test_performance.py`). `scripts/benchmark_api.py` starts the server the same way
+  and reports the start-up time.
+- A connectome with missing or infinite values is refused by `POST /analyses` and by
+  regenerate with 503 and its own sentence, instead of a sentence that blamed the model;
+  `inference.NonFiniteGraph`. Two cases added to `tests/test_robustness.py`, closing the
+  "NaN graph" path of the work plan's robustness list (#140 follow-up).
+- Version 1.0.0 in the package, the API (`GET /health`) and the dashboard, for `v1.0-fyp1`.
+- Round 1 report: the plan for round 2 states the swapped testers and that AC-09 and AC-10
+  passed.
+- Manual test round 2, dashboard cases (#179, PR #207): all 11 pass on build `08264c4`, so
+  the three round 1 bugs (#198, #199, #200) are confirmed fixed. `docs/testing/round_2.md`.
+- Final FYP-I diagram set with draw.io sources (#186, PR #205): system architecture, use
+  case, DFD levels 0 and 1, class diagram, run-analysis activity, and the run-analysis and
+  regenerate sequence diagrams, in `docs/design/`.
+- API reference final (#183, PR #209): running the API without `make`, what the API does not
+  serve, and `tests/test_api_docs.py`, which fails if the endpoint table and the served
+  endpoints disagree. Its performance section now quotes the demonstration MacBook and the
+  start-up step.
+- `SETUP.md`: Node.js 24 or newer (CI uses 24; the dashboard has also run on 25 and 26).
+- Memo 0016 accepted: the reliability engine's place in FYP-II was approved by the
+  supervisor in September 2026; the memo records the FYP-I skeleton.
+- Memo 0017 accepted (option 1, 24 November): the four-atlas ensemble, the equal-weight
+  mean of the four final models' probability of autism, is reported as one extra result
+  beside the four single-atlas models, which stay the main results and the served models
+  (PR #206). Ensemble script with check, CV and measure-once modes, its own record in
+  `runs/ensemble_log.jsonl`, integrity check section 8 and 20 tests (PR #208). Measured once
+  on the frozen set, ensemble `a7f3095e`: accuracy 0.62, balanced accuracy 0.616, AUC 0.680
+  (PR #213, `docs/reports/ensemble.md`).
+- Manual test round 2, API checks (#182, PR #211): all 14 pass on build `678e8d7`.
+- Diagram follow-up (PR #210): one naming pattern without version suffixes, the FYP-II use
+  cases marked, one source for the database schema.
+- Clean-clone test of `SETUP.md` on Windows (#177, PR #212), and its findings fixed:
+  - Three tests failed on Windows because the fixture's time series files and the
+    reliability runner's prediction files were written with CRLF line endings while their
+    hashes were taken of LF text. Both are now written with LF on every platform
+    (`fixture_data.write_1d`, `m5_reliability/runner.py`, `m5_reliability/manifest.py`).
+  - PyYAML 6.0.3 instead of 6.0.2, which has no Windows build for Python 3.14.
+  - `SETUP.md`: every command on its own line (Windows PowerShell 5.1 has no `&&`), the
+    PowerShell form of the end-to-end command, stop the servers before it, links that open
+    correctly, the expected integrity-check warnings, the development-only npm audit
+    findings, no fixed test counts, and five new troubleshooting rows.
+- Supervisor meetings of 17 November (dataset overview; midterm jury remarks and the
+  repositioning of memo 0015) and 19 November (the ensemble) recorded in
+  `docs/progress/meetings.md`, with Week 7 as a week without a meeting.
+
 ### Week 7 (work plan 9 to 15 November 2026; started 17 November)
+- Merged on 22 November: round 1 cross-test of regenerate (AC-09) and export (AC-10) on
+  real data, both passed, so all 14 API checks passed (PR #201); dashboard fixes for the
+  round 1 bugs, the development-pool note (#198), atlases without a model or data disabled
+  (#199) and the majority-class baseline on the Models page (#200) (PR #203); the database
+  schema image re-rendered with the `reliability` column and the `variant` stage (#153,
+  PR #204).
+- Merged in Week 8 (PR #202): robustness tests, every failure path returning its
+  documented status and one sentence with nothing written to the analysis log
+  (`tests/test_robustness.py`, #140); Starlette's bare 404 and 405 and a body that is not
+  JSON now answer with one plain sentence too (`api/errors.py`). Performance benchmark and
+  tests (`scripts/benchmark_api.py`, `tests/test_performance.py`,
+  `docs/reports/performance.md`, #139). API reference `docs/api.md` (#141). Final model
+  cards, the CC200 card reporting both frozen-set measurements and why run `cf60f29e` is
+  served (#144).
 - Reliability engine skeleton (M5, memo 0016; #131): `neurographx.m5_reliability` and
   `scripts/run_reliability.py`. A grid definition (`configs/reliability/fixture_grid.yaml`)
   is expanded into a job manifest of axis, value, atlas and seed, written once; a resumable

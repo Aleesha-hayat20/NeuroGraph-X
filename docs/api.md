@@ -1,6 +1,6 @@
 # NeuroGraph-X API reference
 
-The REST API behind the dashboard (FastAPI, version 0.1.0). It serves the participant table
+The REST API behind the dashboard (FastAPI, version 1.0.0). It serves the participant table
 and quality control, the four atlas models, and every analysis with its record. Decisions:
 memo 0013 (analysis log and API contract), 0009 (checkpoints), 0010 (calibration), 0014
 (fixture data). The interactive version of this page, generated from the code, is at
@@ -20,7 +20,9 @@ Without `make` (for example in Git Bash on Windows), run the commands directly:
 `NGX_DATA=fixtures python -m uvicorn neurographx.api.main:app` for the fixture dataset.
 
 Base URL: `http://127.0.0.1:8000`. Every response is JSON except the export endpoint, which
-returns a file. `GET /health` reports the data mode (`real` or `fixtures`).
+returns a file. `GET /health` reports the data mode (`real` or `fixtures`). At start-up the
+server loads the model code once, so the first analysis is as fast as the ones after it
+(`docs/reports/performance.md`).
 
 Real mode needs, besides the repository: the phenotypic table
 (`python scripts/01_fetch_phenotypic.py`) and the connectomes in
@@ -39,7 +41,7 @@ it as it is. A request that fails writes nothing to the analysis log. Tested by
 | 405 | Method not allowed on that path | `Method DELETE is not allowed for /analyses/132ae8374154.` |
 | 409 | Participant excluded by quality control | `Participant 0050002 was excluded by quality control (rater): qc_rater_1 = fail; …` |
 | 422 | Unknown atlas, site or format; invalid filter, body or JSON | `Unknown atlas 'xyz'. Use one of: aal, cc200, ho, dosenbach160` |
-| 503 | Data, model or checkpoint not available, or a checkpoint that does not match its recorded SHA-256 | `No model is registered for atlas 'ho'.` |
+| 503 | Data, model or checkpoint not available, a checkpoint that does not match its recorded SHA-256, or a connectome with missing or infinite values | `No model is registered for atlas 'ho'.` |
 | 500 | Anything unexpected (details go to the server log, not the response) | `Internal error; see the server log.` |
 
 Participant IDs are accepted as `0050003` or `50003` and always returned with 7 digits.
@@ -66,7 +68,7 @@ Atlas names are `aal`, `cc200`, `ho` and `dosenbach160`.
 
 ### `GET /health`
 
-`{"status": "ok", "version": "0.1.0", "participant_table_found": true, "data_mode": "real"}`
+`{"status": "ok", "version": "1.0.0", "participant_table_found": true, "data_mode": "real"}`
 
 ### `GET /participants`
 
@@ -136,8 +138,9 @@ Body: `{"participant_id": "0050011", "atlas": "cc200"}`. The checks run in this 
 so the same bad request always gets the same answer: atlas known (422), participant exists
 (404), participant included (409), connectomes available for the atlas (503), model
 registered and checkpoint present and matching its SHA-256 (503). The graph is built with
-the settings of the model's training run; the prediction is made on the CPU and calibrated
-with the run's Platt calibrator. Returns 201 and the stored record:
+the settings of the model's training run, and a graph with missing or infinite values is
+refused (503); the prediction is made on the CPU and calibrated with the run's Platt
+calibrator. Returns 201 and the stored record:
 
 ```json
 {
@@ -172,8 +175,8 @@ whichever model is registered today), with that run's graph settings and calibra
 records the result with `reproduces_analysis_id` set. Returns 201 with `analysis` (the new
 record), `original`, `identical` (prediction, confidence and calibrated all equal) and
 `differences` (the fields that differ). Errors: 404 unknown analysis; 503 when the run, its
-checkpoint or the participant's connectome is unavailable, or the checkpoint does not match
-its SHA-256.
+checkpoint or the participant's connectome is unavailable, the checkpoint does not match its
+SHA-256, or the connectome has missing or infinite values.
 
 ### `GET /analyses/{analysis_id}/export`
 
@@ -184,13 +187,15 @@ and one data row. Errors: 404 unknown analysis; 422 unknown format.
 
 ## Performance
 
-On the CPU, an analysis completes well within the 5-second requirement (NFR-9) once its
-atlas's connectomes are loaded; the first request for an atlas also loads them. Measured by
+On the CPU, an analysis completes well within the 5-second requirement (NFR-9). Measured by
 `python scripts/benchmark_api.py`, which writes `docs/reports/performance.md`, and checked
-by `tests/test_performance.py`. On a Windows laptop (20 November 2026), repeated analyses
-took a median of 136 to 143 ms per atlas. The very first request after the server starts
-took 4.55 s, because it also imports the libraries and reads the participant table, so run
-one analysis before a demonstration to warm the server.
+by `tests/test_performance.py`. On the demonstration MacBook (23 November 2026), repeated
+analyses took a median of 72 to 78 ms per atlas, and the first request for an atlas, which
+also loads its connectomes, 0.13 to 0.27 s. The server loads the model code once at
+start-up (2.26 s on that machine), so no warm-up analysis is needed before a demonstration.
+Before that start-up step was added, the very first request also paid for loading the
+libraries: 4.55 s on a Windows laptop (20 November 2026), where repeated analyses took a
+median of 136 to 143 ms.
 
 ## What the API does not serve
 
