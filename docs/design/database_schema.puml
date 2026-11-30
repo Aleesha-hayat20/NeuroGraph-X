@@ -43,7 +43,7 @@ entity "model_registry" as model_registry {
   * previous_run_ids : TEXT (JSON array)
 }
 
-entity "analysis_log (planned)" as analysis_log {
+entity "analysis_log" as analysis_log {
   * analysis_id : TEXT <<PK>>
   --
   * timestamp : TEXT
