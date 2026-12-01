@@ -12,6 +12,9 @@ specification ([`srs.md`](srs.md)), which is a project document in its own right
 | Draft to the supervisor (handbook pre-check) | Monday 16 November 2026 |
 | Final PDF, with the supervisor's comments applied | Sunday 22 November 2026 |
 
+These are the work plan's dates. The final evaluation moved to Wednesday 2 December 2026
+(Week 8 plan, change of plan of 24 November), and the report is completed after it.
+
 ## Owners
 
 From work plan Section 9; front matter and references are shared.
@@ -48,11 +51,12 @@ classification of autism. 2.2 Graph neural networks on brain networks. 2.3 Confo
 motion and data quality. 2.4 Calibration and reproducibility in medical machine learning.
 2.5 Software requirements specification (a summary of `srs.md`).
 
-**3 Architecture and design.** 3.1 System architecture. 3.2 Use cases. 3.3 Data flow
-(DFD levels 0 and 1). 3.4 Behaviour (activity diagram; sequence diagrams for running and for
-regenerating an analysis). 3.5 Structure (class or component diagram). 3.6 Data design (ER
-diagram, analysis record, registry entry, connectome store). 3.7 Algorithm design.
-3.8 Design decisions (memos 0001 to 0016).
+**3 Architecture and design.** Analysis figures first, then design figures (midterm jury
+remark 2). 3.1 Use cases. 3.2 Activity diagram for running an analysis. 3.3 Data flow (DFD
+levels 0 and 1). 3.4 System architecture. 3.5 Structure (class diagram). 3.6 Behaviour
+(sequence diagrams for running and for regenerating an analysis). 3.7 Data design (ER
+diagram, analysis record, registry entry, connectome store). 3.8 Algorithm design.
+3.9 Design decisions (memos 0001 to 0017).
 
 **4 Implementation.** 4.1 Data acquisition and quality control. 4.2 Connectome engine.
 4.3 Model and training. 4.4 Calibration. 4.5 REST API and the analysis log. 4.6 Dashboard.

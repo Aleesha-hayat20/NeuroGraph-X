@@ -3,7 +3,8 @@
 -- run_log and model_registry mirror, name for name, the records written by
 -- src/neurographx/m3_model/run_logger.py (runs/run_log.jsonl and
 -- runs/model_registry.json). JSON objects and arrays are stored as TEXT.
--- analysis_log is the planned record of analyses run through the API.
+-- analysis_log mirrors runs/analysis_log.jsonl, the record of every analysis run through the
+-- API, written by src/neurographx/analysis_log.py (memo 0013).
 
 -- One row per training run.
 CREATE TABLE IF NOT EXISTS run_log (

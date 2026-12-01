@@ -4,7 +4,10 @@ What changed on `main`, week by week. Each week's work is merged from its own br
 that week's tasks run (work plan Section 3, branch rule). Releases are tagged as in work plan
 Section 8.8: `v1.0-fyp1` for the FYP-I final, hotfixes as `v1.0.1-fyp1`.
 
-## [Unreleased]
+## [v1.0-fyp1] (1 December 2026)
+
+The FYP-I final release, version 1.0.0, for the FYP-I final evaluation on
+2 December 2026.
 
 ### Week 8 (work plan 16 to 22 November 2026)
 - Release checklist, `docs/release/checklist.md` (#174): what must be true on `main`, in CI
@@ -60,6 +63,30 @@ Section 8.8: `v1.0-fyp1` for the FYP-I final, hotfixes as `v1.0.1-fyp1`.
 - Supervisor meetings of 17 November (dataset overview; midterm jury remarks and the
   repositioning of memo 0015) and 19 November (the ensemble) recorded in
   `docs/progress/meetings.md`, with Week 7 as a week without a meeting.
+- `GET /models/ensemble` (PR #214): the ensemble's recorded result, 404 when it has not been
+  measured on the active dataset; tests and `docs/api.md`.
+- User manual final, linked from the README (#185, PR #215); Figure 7.2 retaken with the
+  ensemble row, running header removed (PR #217); Figure 7.1 retaken on version 1.0.0
+  (PR #220).
+- Models page: the row "Ensemble of the four atlases (memo 0017)" from
+  `GET /models/ensemble`, hidden when it answers 404, so fixture mode shows no ensemble
+  (PR #216).
+- Diagrams: DFD level 1 corrected (PR #218); the database schema diagram no longer marks
+  `analysis_log` as planned (PR #221).
+- Manual test round 2, addendum on release 1.0.0 (PR #222): AC-01 repeated, AC-15 added for
+  `GET /models/ensemble`, TC-09 with the ensemble row on the real data and in fixture mode;
+  all pass. Final counts: pytest 480, Vitest 59, Playwright 1.
+- Supervisor meeting of 1 December (final deck and poster) recorded in
+  `docs/progress/meetings.md`; Week 8 log with the release walk-through,
+  `docs/progress/week-08/log.md`.
+- Release clean-up: the run-analysis activity and sequence diagrams show the final graph
+  density (strongest 5% of connections) and no longer mark the analysis log as planned;
+  `db/schema.sql` describes `analysis_log` as built; SRS version 1.3 (the ensemble under
+  FR-16 and FR-32); AC-15 and the ensemble step of TC-09 in `docs/testing/manual_tests.md`;
+  Report Chapter 3 outline in the order of midterm jury remark 2, and the remarks page
+  updated; README section on the FYP-I release and its results; the M3 package docstring.
+- The demonstration analyses of 23 November committed in `runs/analysis_log.jsonl`
+  (memo 0013, part 1).
 
 ### Week 7 (work plan 9 to 15 November 2026; started 17 November)
 - Merged on 22 November: round 1 cross-test of regenerate (AC-09) and export (AC-10) on

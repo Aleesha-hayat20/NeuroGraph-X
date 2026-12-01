@@ -70,7 +70,7 @@ Run from the repository root with the virtual environment active.
 `README.md`; `SETUP.md`, tested from a clean clone by a team member who did not write it;
 `docs/api.md`; the four model cards in `docs/model_cards/`; `docs/testing/` (test plan,
 manual test cases, the reports of rounds 1 and 2); `docs/reports/` (performance, confound
-check, final results); decision memos `docs/decisions/0001` to `0016`; the diagrams in
+check, final results); decision memos `docs/decisions/0001` to `0017`; the diagrams in
 `docs/design/`; the supervisor meeting log `docs/progress/meetings.md`; the user manual; and
 `CHANGELOG.md`. The final report (Report v2.0) and the final deck are completed alongside.
 
