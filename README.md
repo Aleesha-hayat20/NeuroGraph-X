@@ -46,6 +46,37 @@ how far it can be trusted on a scanner the model never saw. The direction and it
 work are set in [memo 0015](docs/decisions/0015-real-world-repositioning.md), following the
 advice of the midterm jury.
 
+## FYP-I release: v1.0-fyp1
+
+Four of the seven modules are complete: M1 ingestion and quality control, M2 connectome
+engine, M3 model service and M7 web dashboard. M5 runs as a skeleton on the synthetic
+fixture data (memo 0016); M4, M5 on real data and M6 are FYP-II work.
+
+From the ABIDE Preprocessed cohort of 1,112 participants, 861 pass quality control
+(memo 0003). A frozen evaluation set of 100 was drawn once (memo 0005); the other 761 are
+the development pool for 5-fold cross-validation. One graph convolutional network is
+trained per atlas, its configuration selected by a fixed rule (memo 0011), its confidence
+calibrated with Platt scaling (memo 0010), and the frozen set measured once:
+
+| Atlas | Final run | CV balanced accuracy | Frozen accuracy (95% interval) | Frozen balanced accuracy | Frozen AUC |
+|---|---|---|---|---|---|
+| AAL (116 regions) | `57900b0d` | 0.682 | 0.65 (0.55 to 0.74) | 0.652 | 0.666 |
+| CC200 (200 regions) | `cf60f29e` | 0.678 | 0.55 (0.45 to 0.64) | 0.548 | 0.625 |
+| Harvard-Oxford (111 regions) | `76533df4` | 0.670 | 0.63 (0.53 to 0.72) | 0.624 | 0.682 |
+| Dosenbach 160 (161 regions) | `5ee28510` | 0.651 | 0.62 (0.52 to 0.71) | 0.618 | 0.668 |
+| Ensemble of the four (memo 0017) | `a7f3095e` | 0.687 | 0.62 (0.52 to 0.71) | 0.616 | 0.680 |
+
+Always guessing the larger group scores 0.54 on the frozen set. Cross-validation figures
+are optimistic, because the configuration was selected on them; the frozen-set figures are
+the ones to quote. The ensemble is reported for comparison and not served: every analysis
+uses one atlas's model. Details: [final results](docs/reports/final_results.md),
+[model cards](docs/model_cards/), [ensemble](docs/reports/ensemble.md),
+[confound check](docs/reports/confound_check.md).
+
+At release, 480 Python tests pass on the real data (CI runs 479 of them on the fixture
+data; the performance test needs the real data), with 59 dashboard tests and one end-to-end
+test. CI runs all three suites on every push (`docs/testing/`).
+
 ## Modules
 
 | Module | Layer | Function |
@@ -166,6 +197,7 @@ error, is decision memo 0013.
 | `GET /cohort/summary` | counts by quality gate, group, site and split |
 | `GET /exclusions` | the exclusion log; filter `gate` |
 | `GET /models`, `GET /models/{atlas}` | the registered model per atlas, with metrics and calibration |
+| `GET /models/ensemble` | the four-atlas ensemble's recorded result (memo 0017); 404 until it is measured |
 | `POST /analyses` | run one analysis (participant and atlas) and record it |
 | `GET /analyses`, `GET /analyses/{id}` | analysis history, newest first; filters `participant_id`, `atlas` |
 | `POST /analyses/{id}/regenerate` | re-run a past analysis with its original model; reports whether the result is identical |

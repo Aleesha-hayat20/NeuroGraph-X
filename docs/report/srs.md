@@ -1,6 +1,6 @@
 # Software Requirements Specification: NeuroGraph-X
 
-**Version:** 1.2 (17 November 2026; version 1.1 final on 15 November 2026)
+**Version:** 1.3 (1 December 2026; version 1.1 final on 15 November 2026)
 **Owners:** Aleesha Hayat, Alishba Fayaz
 **Scope:** FYP-I, the system demonstrated at the FYP-I final evaluation
 
@@ -9,6 +9,7 @@
 | 1.0 | October 2026 | Requirements as listed in the FYP-I final work plan (Definition of Done, Section 2; interface contracts, Section 5); no separate document |
 | 1.1 | 8 November 2026 | First full SRS, written against the built system: every endpoint, error and record field as implemented on `main`, with the test that verifies each requirement |
 | 1.2 | 17 November 2026 | Product scope and references point to memo 0015 (real-world repositioning for FYP-II); no requirement changed |
+| 1.3 | 1 December 2026 | FR-16 and FR-32 include the four-atlas ensemble result (memo 0017): `GET /models/ensemble` and its row on the Models page; the dashboard status and the verification table brought up to the release; no requirement added |
 
 ## 1 Introduction
 
@@ -131,7 +132,7 @@ Endpoints, as implemented (memo 0013, part 3):
 | FR-13 | `GET /atlases` | List the four atlases with region count, data availability and the registered model's run |
 | FR-14 | `GET /cohort/summary` | Return the counts for the overview: total, included, excluded, by first gate, by group, by site, by split |
 | FR-15 | `GET /exclusions` | Return the exclusion log; filter by first gate failed |
-| FR-16 | `GET /models`, `GET /models/{atlas}` | Return the registry entry with cross-validation and frozen-set metrics and calibration |
+| FR-16 | `GET /models`, `GET /models/{atlas}`, `GET /models/ensemble` | Return the registry entry with cross-validation and frozen-set metrics and calibration; for the ensemble, its recorded result (memo 0017), or 404 when it has not been measured on the active dataset |
 | FR-17 | `POST /analyses` | Run the registered model of the atlas for the participant, write the analysis record and return it with status 201 |
 | FR-18 | `GET /analyses` | List analyses newest first; filter by participant and atlas; `limit` from 1 to 1000 |
 | FR-19 | `GET /analyses/{analysis_id}` | Return one analysis record |
@@ -173,10 +174,10 @@ Endpoints, as implemented (memo 0013, part 3):
 
 ### 3.7 Dashboard (M7)
 
-Status on 8 November: Participants, Analysis, History and Models are built (FR-29, FR-30,
-FR-32, and FR-31 without its regenerate and export controls). The Overview charts, the
-Exclusions page, the regenerate and export controls and the FYP-II tabs (FR-28, FR-31,
-FR-33, FR-34) are scheduled for Week 7; the API side of each is built.
+Status at release 1.0.0: every page below is built. Participants, Analysis, History and
+Models were built by 8 November; the Overview charts, the Exclusions page, the regenerate
+and export controls and the FYP-II tabs in Week 7; the ensemble row on the Models page in
+Week 8.
 
 - **FR-28** Overview: cohort totals, the three quality gates and their counts, with charts.
 - **FR-29** Participants: a table filterable by site and group, with quality badges; for an
@@ -187,7 +188,8 @@ FR-33, FR-34) are scheduled for Week 7; the API side of each is built.
 - **FR-31** History: every analysis, newest first, filterable by atlas and participant; one
   record in detail; regenerate with an "identical" indicator; export as JSON or CSV.
 - **FR-32** Models: the four atlases with cross-validation and frozen-set metrics,
-  calibration error before and after, and a reliability diagram.
+  calibration error before and after, and a reliability diagram; below them, the ensemble
+  of the four atlases (memo 0017) as one row, hidden when it has not been measured.
 - **FR-33** Exclusions: all excluded participants with gate and reason.
 - **FR-34** Explanation and Reliability views are present and marked "FYP-II".
 - **FR-35** Every page shows the research-use notice, and the dashboard shows when it is
@@ -269,7 +271,7 @@ Manual test cases (TC) are executed in rounds 1 and 2 (Weeks 7 and 8).
 | FR-5, FR-6 | `tests/test_connectivity.py`, `tests/test_engine.py`, `tests/test_fisher_storage.py`, `tests/test_verify.py` | |
 | FR-7 to FR-9 | `tests/test_inference.py`, `tests/test_calibration.py` | TC-04, TC-09 |
 | FR-10 to FR-15 | `tests/test_api.py`, `tests/test_api_data.py`; `scripts/smoke_api.py` in CI | TC-01, TC-02, TC-10 |
-| FR-16 | `tests/test_api_models.py` | TC-09 |
+| FR-16 | `tests/test_api_models.py` | TC-09; AC-11, AC-15 |
 | FR-17, FR-24 | `tests/test_api_analyses.py` | TC-03, TC-04, TC-05 |
 | FR-18, FR-19 | `tests/test_api_history.py` | TC-06 |
 | FR-20, NFR-1 | `tests/test_api_reproduce.py`; smoke test in CI | TC-07 |
@@ -280,6 +282,6 @@ Manual test cases (TC) are executed in rounds 1 and 2 (Weeks 7 and 8).
 | FR-28 to FR-35 | Vitest page and component tests; Playwright `dashboard/e2e/analysis_flow.e2e.js` | TC-01 to TC-10 |
 | NFR-2, NFR-4, NFR-5 | `tests/test_run_logger.py`, `tests/test_tuning.py`, `tests/test_oof.py` | |
 | NFR-3 | `scripts/predict_one.py`; integrity check replay | |
-| NFR-9 | Week 7 performance tests | |
-| NFR-12 | Week 8 clean-clone test | |
+| NFR-9 | `tests/test_performance.py`; `scripts/benchmark_api.py` (`docs/reports/performance.md`) | |
+| NFR-12 | Clean-clone test (`docs/testing/clean_clone_test.md`) | |
 | NFR-13, NFR-14 | CI (fixture mode, lint, coverage report) | |

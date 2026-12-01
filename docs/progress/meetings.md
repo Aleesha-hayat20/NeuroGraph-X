@@ -143,3 +143,30 @@ Measured once on the frozen set on 27 November, ensemble `a7f3095e`: accuracy 0.
 interval 0.52 to 0.71), balanced accuracy 0.616, AUC 0.680, against a majority baseline of
 0.54 (PR #213, `docs/reports/ensemble.md`). The row on the Models page follows (Week 8 plan,
 change of plan of 24 November).
+
+---
+
+## 1 December 2026 (evaluation window)
+
+**Attendees:** Dr. Hafeez Anwar; Laiba Afridi, Alishba Fayaz
+
+**Topics discussed**
+- Review of the final presentation deck for the FYP-I final evaluation on 2 December.
+- Review of the final poster.
+
+**Decisions**
+- The design and analysis diagrams move out of the main presentation into an appendix after
+  the closing slide, where they stay available for the jury's questions.
+
+**Actions**
+- Training protocol slide: name the first phase "Train" instead of "Tune".
+- Results slide by site ("Reading the results honestly"): give the axis labels room so they
+  do not touch the bars.
+- Finalise the live demonstration, agile execution and references slides.
+- Review which appendix slides (model cards and calibration, tuning grid, manual test
+  results) belong in the main presentation.
+- Apply the suggested changes to the poster before the evaluation.
+
+**Follow-up:** the deck changes were made the same evening: the diagrams form the appendix
+after the closing slide, and the model cards and calibration slide moved into the main
+presentation. The deck and the poster are kept outside the repository.

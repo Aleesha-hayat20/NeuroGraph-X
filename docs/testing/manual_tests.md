@@ -190,8 +190,8 @@ and the page shows the research-use notice.
 | **ID** | TC-09 |
 | **Use case** | Supporting view: models and calibration (no use case in the diagram) |
 | **Preconditions** | Common preconditions; final models registered (backlog W6-04); the Models page is merged (W6-11) |
-| **Steps** | 1. Open Models. 2. Check each atlas. 3. Open the reliability diagram of one atlas. |
-| **Expected result** | All four atlases with cross-validation and frozen-set metrics, the majority-class baseline, calibration error before and after calibration, and a reliability diagram. Figures equal the registry (`GET /models`) and the model cards in `docs/model_cards/`. |
+| **Steps** | 1. Open Models. 2. Check each atlas. 3. Open the reliability diagram of one atlas. 4. Restart the API in fixture mode and open Models again. |
+| **Expected result** | All four atlases with cross-validation and frozen-set metrics, the majority-class baseline, calibration error before and after calibration, and a reliability diagram. Figures equal the registry (`GET /models`) and the model cards in `docs/model_cards/`. Below the four atlases, the row "Ensemble of the four atlases (memo 0017)" with its cross-validation and frozen-set results, equal to `GET /models/ensemble` and marked "not calibrated". In fixture mode (step 4), no ensemble row and no error message. |
 | **Actual result** | |
 | **Status** | Not run |
 | **Tester** | |
@@ -240,6 +240,7 @@ records (AC-06 to AC-09) adds them to the analysis log like any analysis.
 | AC-12 | TC-10 | `GET /exclusions`, then `?gate=motion` | 251, then 10; 0050039 is PITT, control, reason `func_mean_fd = 0.602 > 0.5` |
 | AC-13 | TC-04, TC-05 | `POST /analyses` with atlas `xyz`; with participant `0099999` | 422 `Unknown atlas 'xyz'. Use one of: aal, cc200, ho, dosenbach160`; 404 `Unknown participant: 0099999` |
 | AC-14 | data flow | `python scripts/build_db.py`; `wc -l runs/run_log.jsonl runs/analysis_log.jsonl` | The script reports `<n> runs, 4 registered models, <m> analyses (real data)`, with n and m equal to the line counts of the two files |
+| AC-15 | TC-09 | `GET /models/ensemble` on the real data; then the same request with the API in fixture mode (`make api-fixtures`) | Real data: 200; ensemble `a7f3095e` with its four members, frozen-set accuracy 0.62 (95% interval 0.522 to 0.709), balanced accuracy 0.616, AUC 0.680, and CV accuracy 0.695 ± 0.020, equal to `runs/ensemble_log.jsonl`; `GET /models` still lists four entries. Fixture mode: 404 `The ensemble has not been measured on this dataset.` |
 
 ---
 
@@ -257,4 +258,4 @@ records (AC-06 to AC-09) adds them to the analysis log like any analysis.
 | 8 Export | TC-08 |
 | 9 Models | TC-09 |
 | 10 Exclusions | TC-10 |
-| 11 FYP-II tabs | to add in Week 7 with the tabs (W7 dashboard features) |
+| 11 FYP-II tabs | No manual case; the frontend test `dashboard/src/pages/PlannedPages.test.jsx` checks that both pages say they are planned for FYP-II |

@@ -202,7 +202,7 @@ median of 136 to 143 ms.
 - **A combined prediction for one participant.** Every analysis is made by one atlas's
   model; `GET /models/ensemble` reports the ensemble's recorded result only. Combined
   predictions and calibrating the ensemble are left for FYP-II (memo 0017, section 5).
-- **Explanation and reliability** (dashboard tabs marked FYP-II) have no endpoints in FYP-I
+- **Explanation and reliability** (dashboard tabs marked FYP-II) have no endpoints in FYP-
   (memo 0015, memo 0016).
 
 `tests/test_api_docs.py` checks that the endpoint table above lists exactly the endpoints the

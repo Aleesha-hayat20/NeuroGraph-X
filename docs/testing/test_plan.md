@@ -19,7 +19,7 @@ pass.
 | End to end | Select a participant, run an analysis, read the result, find it in History | Playwright, fixture mode | CI job `e2e`; `npm run e2e` in `dashboard/` | the fixture dataset through the real API |
 | Integrity | The registry, run log, checkpoints, split files, prediction and calibration files, connectome store and analysis log agree with the hashes recorded for them; each registered model reproduces its saved frozen-set predictions | `scripts/check_integrity.py` | CI job `test` on the fixture; on the real data before every demonstration | fixture in CI, real data locally |
 | Performance and robustness | Analysis time on the Mac's CPU, repeated requests, every failure path returning the documented error | pytest with timing | locally, Week 7 (#139, #140); figures in Report Chapter 5.7 | real data |
-| Manual system | Every FYP-I use case through the dashboard (TC-01 to TC-10) and the matching API checks (AC-01 to AC-14) | `docs/testing/manual_tests.md` | round 1 in Week 7, round 2 in Week 8, cross-tested | real data |
+| Manual system | Every FYP-I use case through the dashboard (TC-01 to TC-10) and the matching API checks (AC-01 to AC-15) | `docs/testing/manual_tests.md` | round 1 in Week 7, round 2 in Week 8, cross-tested | real data |
 
 ## Rules the tests enforce
 

@@ -584,7 +584,7 @@
         <mxCell id="ZC2DbAL9qs997xvG0D14-82" edge="1" parent="xkBQifBud6o0e2CXM-Nb-1" source="ZC2DbAL9qs997xvG0D14-74" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ZC2DbAL9qs997xvG0D14-79">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <UserObject label="Build graph (keep strongest 10% of connnections)" plantUmlId="action_67" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Load trained model for chosen atlas" id="ZC2DbAL9qs997xvG0D14-74">
+        <UserObject label="Build graph (keep strongest 5% of connections)" plantUmlId="action_67" plantUmlBaseStyle="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" plantUmlBaseValue="Load trained model for chosen atlas" id="ZC2DbAL9qs997xvG0D14-74">
           <mxCell parent="xkBQifBud6o0e2CXM-Nb-1" style="rounded=1;absoluteArcSize=1;arcSize=25;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;whiteSpace=wrap;fontSize=12;align=left;spacingLeft=6;" vertex="1">
             <mxGeometry height="36" width="283" x="319.98" y="1260" as="geometry" />
           </mxCell>
