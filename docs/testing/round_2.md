@@ -10,10 +10,12 @@ Alishba, on the build with the round 1 fixes (#198, #199, #200, PR #203). The AP
 
 | Result | API checks | Dashboard cases |
 |---|---|---|
-| Pass | 14 (AC-01 to AC-14) | 11 (TC-01 to TC-10, TC-04b) |
+| Pass | 15 (AC-01 to AC-15) | 11 (TC-01 to TC-10, TC-04b) |
 | Fail | 0 | 0 |
 | Blocked | 0 | 0 |
 | Not run | 0 | 0 |
+
+AC-01 and TC-09 were repeated on release 1.0.0, and AC-15 was added for the new endpoint (see the Addendum).
 
 Bugs filed: none. The three round 1 bugs are fixed: #198 (TC-04b), #199 (TC-05) and #200 (TC-09) now pass.
 
@@ -197,3 +199,22 @@ instead of the pinned 6.0.2, which has no Python 3.14 build for Windows.
 | **Tester** | Laiba Afridi |
 | **Date** | 23 November 2026 |
 | **Build** | `08264c4` |
+
+## Addendum: release 1.0.0
+
+**Date:** 1 December 2026. **Build:** `4c6e762` (`main`, version 1.0.0). **Data:** real ABIDE data, except
+TC-09 step 4 and the 404 check of the new endpoint, which use fixture mode. **Cross-testing:** Laiba Afridi
+re-ran TC-09 on the Models page as changed by Alishba (ensemble row, PR #216); Alishba Fayaz checked
+the new endpoint built by Laiba (`GET /models/ensemble`, PR #214).
+
+| ID | What changed | Actual result | Status | Tester |
+|---|---|---|---|---|
+| AC-01 | Version 1.0.0 | 200; `{"status":"ok","version":"1.0.0","participant_table_found":true,"data_mode":"real"}` | Pass | Laiba Afridi |
+| AC-15 | New endpoint `GET /models/ensemble` (memo 0017) | Real data: 200, ensemble `a7f3095e`; frozen accuracy 62.0%, balanced accuracy 61.6%, AUC 0.680; CV accuracy 69.5% ± 2.0; `GET /models` still returns 4 entries. Fixture mode: 404 `The ensemble has not been measured on this dataset.` | Pass | Alishba Fayaz |
+| TC-09 | Ensemble row on the Models page | Real data: the four atlas rows are unchanged from round 2. The row "Ensemble of the four atlases (memo 0017)" shows run `a7f3095e`, CV 69.5% ± 2.0 (balanced 68.7% ± 1.8, AUC 0.750 ± 0.037), frozen 62.0% (52.2%–70.9%), balanced 61.6%, majority baseline 54.0%, frozen AUC 0.680, and "not calibrated" in both ECE columns, equal to `runs/ensemble_log.jsonl`. Under the table: "Each analysis uses one atlas's model; the ensemble is reported, not served." Fixture mode (step 4): no ensemble row and no error message; the API logged `GET /models/ensemble` 404; footer "API: ok, version 1.0.0, data: fixtures". | Pass | Laiba Afridi |
+
+The ensemble row is hidden whenever the endpoint answers 404, so fixture mode never shows an
+ensemble result. No bugs were filed.
+
+**Final test counts on 1.0.0:** pytest 480 passed on the real data; dashboard (Vitest) 59 passed;
+end-to-end (Playwright) 1 passed. CI (`test`, `frontend`, `e2e`) is green on `main`.
